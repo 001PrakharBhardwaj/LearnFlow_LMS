@@ -43,6 +43,13 @@ export const mockUsers: Record<string, User> = {
     role: 'admin',
     avatar: 'https://www.vectorstock.com/royalty-free-vector/admin-icon-isolated-on-white-background-vector-53099435',
   },
+  'super-admin': {
+    id: '5',
+    name: 'Super Admin',
+    email: 'superadmin@learnflow.global',
+    role: 'super-admin',
+    avatar: 'https://www.vectorstock.com/royalty-free-vector/admin-icon-isolated-on-white-background-vector-53099435',
+  },
 }
 
 export const mockCourses: Course[] = [
@@ -135,7 +142,7 @@ export const mockAssignments: Assignment[] = [
     course: 'English Literature & Composition',
     dueDate: '2026-06-24',
     status: 'graded',
-    maxGrade: 100,
+    maxGrade: 100, 
     grade: 92,
     description: 'Write a 1500-word essay analyzing themes in contemporary poetry.',
     feedback: 'Outstanding critical analysis with well-supported arguments. Your thesis was compelling.',

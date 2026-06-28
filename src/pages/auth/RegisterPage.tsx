@@ -18,7 +18,7 @@ const registerSchema = z.object({
   email: z.string().email('Please enter a valid email'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
   confirmPassword: z.string(),
-  role: z.enum(['student', 'teacher', 'parent', 'admin']),
+  role: z.enum(['student', 'teacher', 'parent', 'admin', 'super-admin']),
 }).refine((d) => d.password === d.confirmPassword, {
   message: 'Passwords do not match',
   path: ['confirmPassword'],
@@ -81,6 +81,7 @@ export function RegisterPage() {
               <SelectItem value="teacher">Teacher</SelectItem>
               <SelectItem value="parent">Parent</SelectItem>
               <SelectItem value="admin">Administrator</SelectItem>
+              <SelectItem value="super-admin">Super Admin</SelectItem>
             </SelectContent>
           </Select>
         </div>

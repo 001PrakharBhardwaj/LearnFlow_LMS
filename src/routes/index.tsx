@@ -32,6 +32,7 @@ import { MessagesPage } from '@/pages/student/MessagesPage'
 import { NotificationsPage } from '@/pages/student/NotificationsPage'
 import { ProfilePage } from '@/pages/student/ProfilePage'
 import { SettingsPage } from '@/pages/student/SettingsPage'
+import { AITutorPage } from '@/pages/student/AITutorPage'
 
 // Teacher
 import { TeacherDashboard } from '@/pages/teacher/Dashboard'
@@ -78,6 +79,23 @@ import {
   AuditLogsPage,
 } from '@/pages/admin/Pages'
 
+// Super Admin
+import {
+  SuperAdminDashboard,
+  OrganizationPage,
+  BranchesPage,
+  BranchAdminsPage,
+  SuperAdminTeachersPage,
+  SuperAdminStudentsPage,
+  SuperAdminParentsPage,
+  SuperAdminCoursesPage,
+  SuperAdminPaymentsPage,
+  SuperAdminReportsPage,
+  SuperAdminAnalyticsPage,
+  SuperAdminAnnouncementsPage,
+  SuperAdminSettingsPage,
+} from '@/pages/super-admin/Pages'
+
 const withSuspense = (element: React.ReactNode) => (
   <Suspense fallback={<PageSkeleton />}>{element}</Suspense>
 )
@@ -104,6 +122,7 @@ export const router = createBrowserRouter([
       { path: '/student/assignments', element: withSuspense(<AssignmentsPage />) },
       { path: '/student/quizzes', element: withSuspense(<QuizzesPage />) },
       { path: '/student/quizzes/take', element: withSuspense(<QuizTakePage />) },
+      { path: '/student/ai-tutor', element: withSuspense(<AITutorPage />) },
       { path: '/student/attendance', element: withSuspense(<AttendancePage />) },
       { path: '/student/calendar', element: withSuspense(<CalendarPage />) },
       { path: '/student/fees', element: withSuspense(<FeesPage />) },
@@ -165,6 +184,24 @@ export const router = createBrowserRouter([
       { path: '/admin/roles', element: withSuspense(<RolesPage />) },
       { path: '/admin/settings', element: withSuspense(<AdminSettingsPage />) },
       { path: '/admin/audit-logs', element: withSuspense(<AuditLogsPage />) },
+    ],
+  },
+  {
+    element: <ProtectedRoute allowedRoles={['super-admin']} />,
+    children: [
+      { path: '/super-admin', element: withSuspense(<SuperAdminDashboard />) },
+      { path: '/super-admin/organizations', element: withSuspense(<OrganizationPage />) },
+      { path: '/super-admin/branches', element: withSuspense(<BranchesPage />) },
+      { path: '/super-admin/branch-admins', element: withSuspense(<BranchAdminsPage />) },
+      { path: '/super-admin/teachers', element: withSuspense(<SuperAdminTeachersPage />) },
+      { path: '/super-admin/students', element: withSuspense(<SuperAdminStudentsPage />) },
+      { path: '/super-admin/parents', element: withSuspense(<SuperAdminParentsPage />) },
+      { path: '/super-admin/courses', element: withSuspense(<SuperAdminCoursesPage />) },
+      { path: '/super-admin/payments', element: withSuspense(<SuperAdminPaymentsPage />) },
+      { path: '/super-admin/reports', element: withSuspense(<SuperAdminReportsPage />) },
+      { path: '/super-admin/analytics', element: withSuspense(<SuperAdminAnalyticsPage />) },
+      { path: '/super-admin/announcements', element: withSuspense(<SuperAdminAnnouncementsPage />) },
+      { path: '/super-admin/settings', element: withSuspense(<SuperAdminSettingsPage />) },
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> },

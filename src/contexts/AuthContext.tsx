@@ -25,7 +25,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const stored = localStorage.getItem(AUTH_KEY)
     if (stored) {
       try {
-        setUser(JSON.parse(stored))
+        const parsedUser = JSON.parse(stored)
+        if (parsedUser && parsedUser.role) {
+          setUser(parsedUser)
+        } else {
+          localStorage.removeItem(AUTH_KEY)
+        }
       } catch {
         localStorage.removeItem(AUTH_KEY)
       }

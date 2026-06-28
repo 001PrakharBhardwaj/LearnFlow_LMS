@@ -1,4 +1,37 @@
-export type UserRole = 'student' | 'teacher' | 'parent' | 'admin'
+export type UserRole = 'student' | 'teacher' | 'parent' | 'admin' | 'super-admin'
+
+export interface Organization {
+  id: string
+  name: string
+  logo?: string
+  totalBranches: number
+  totalUsers: number
+  subscriptionPlan: 'Basic' | 'Pro' | 'Enterprise'
+  status: 'active' | 'inactive' | 'suspended'
+  contactEmail: string
+  contactPhone: string
+  createdAt: string
+}
+
+export interface Branch {
+  id: string
+  name: string
+  location: string
+  adminId: string
+  adminName: string
+  totalStudents: number
+  totalTeachers: number
+  totalCourses: number
+  status: 'active' | 'inactive'
+  lastUpdated: string
+}
+
+export interface BranchAdmin extends User {
+  assignedBranchId: string
+  assignedBranchName: string
+  phone: string
+  status: 'active' | 'inactive'
+}
 
 export interface User {
   id: string

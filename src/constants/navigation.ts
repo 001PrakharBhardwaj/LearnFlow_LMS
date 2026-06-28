@@ -21,6 +21,7 @@ import {
   TrendingUp,
   DollarSign,
   PieChart,
+  Bot,
   type LucideIcon,
 } from 'lucide-react'
 import type { UserRole } from '@/types'
@@ -37,6 +38,7 @@ const studentNav: NavConfig[] = [
   { label: 'My Courses', href: '/student/courses', icon: BookOpen },
   { label: 'Assignments', href: '/student/assignments', icon: ClipboardList, badge: 3 },
   { label: 'Quizzes', href: '/student/quizzes', icon: PenTool },
+  { label: 'AI Tutor', href: '/student/ai-tutor', icon: Bot },
   { label: 'Attendance', href: '/student/attendance', icon: ClipboardCheck },
   { label: 'Calendar', href: '/student/calendar', icon: Calendar },
   { label: 'Fees', href: '/student/fees', icon: CreditCard },
@@ -94,11 +96,28 @@ const adminNav: NavConfig[] = [
   { label: 'Audit Logs', href: '/admin/audit-logs', icon: ScrollText },
 ]
 
+const superAdminNav: NavConfig[] = [
+  { label: 'Dashboard', href: '/super-admin', icon: LayoutDashboard },
+  { label: 'Organizations', href: '/super-admin/organizations', icon: Shield },
+  { label: 'Branches', href: '/super-admin/branches', icon: FolderOpen },
+  { label: 'Branch Admins', href: '/super-admin/branch-admins', icon: Users },
+  { label: 'Teachers', href: '/super-admin/teachers', icon: ClipboardCheck },
+  { label: 'Students', href: '/super-admin/students', icon: GraduationCap },
+  { label: 'Parents', href: '/super-admin/parents', icon: User },
+  { label: 'Courses', href: '/super-admin/courses', icon: BookOpen },
+  { label: 'Payments', href: '/super-admin/payments', icon: DollarSign },
+  { label: 'Reports', href: '/super-admin/reports', icon: FileText },
+  { label: 'Analytics', href: '/super-admin/analytics', icon: BarChart3 },
+  { label: 'Announcements', href: '/super-admin/announcements', icon: Bell },
+  { label: 'Settings', href: '/super-admin/settings', icon: Settings },
+]
+
 export const navigationByRole: Record<UserRole, NavConfig[]> = {
   student: studentNav,
   teacher: teacherNav,
   parent: parentNav,
   admin: adminNav,
+  'super-admin': superAdminNav,
 }
 
 export const roleDashboardPaths: Record<UserRole, string> = {
@@ -106,6 +125,7 @@ export const roleDashboardPaths: Record<UserRole, string> = {
   teacher: '/teacher',
   parent: '/parent',
   admin: '/admin',
+  'super-admin': '/super-admin',
 }
 
 export const roleLabels: Record<UserRole, string> = {
@@ -113,6 +133,7 @@ export const roleLabels: Record<UserRole, string> = {
   teacher: 'Teacher',
   parent: 'Parent',
   admin: 'Administrator',
+  'super-admin': 'Super Admin',
 }
 
 export const APP_NAME = 'LearnFlow'

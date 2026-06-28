@@ -1,4 +1,4 @@
-import { Bell, LogOut, Menu, Moon, Sun } from 'lucide-react'
+import { Bell, LogOut, Menu, Moon, Sun, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
@@ -15,6 +15,8 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useTheme } from '@/contexts/ThemeContext'
 import { roleLabels } from '@/constants/navigation'
 import { SearchBar } from '@/components/common/SearchBar'
+import { mockBranches } from '@/constants/superAdminMockData'
+import { useState } from 'react'
 
 interface NavbarProps {
   onMenuClick: () => void
@@ -24,6 +26,7 @@ interface NavbarProps {
 export function Navbar({ onMenuClick, notificationCount = 5 }: NavbarProps) {
   const { user, logout } = useAuth()
   const { theme, toggleTheme } = useTheme()
+  const [selectedBranch, setSelectedBranch] = useState(mockBranches[0].id)
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-border bg-card/80 px-4 backdrop-blur-xl lg:px-6">
@@ -34,6 +37,36 @@ export function Navbar({ onMenuClick, notificationCount = 5 }: NavbarProps) {
       <div className="hidden flex-1 md:block md:max-w-md">
         <SearchBar placeholder="Search courses, assignments..." />
       </div>
+
+      {user?.role === 'super-admin' && (
+        <div className="hidden items-center md:flex lg:ml-4">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="h-9 gap-2">
+                <span className="max-w-[120px] truncate">
+                  {mockBranches.find(b => b.id === selectedBranch)?.name || 'Select Branch'}
+                </span>
+                <ChevronDown className="h-4 w-4 opacity-50" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>Switch Branch</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <div className="max-h-64 overflow-y-auto p-1">
+                {mockBranches.map((branch) => (
+                  <DropdownMenuItem 
+                    key={branch.id} 
+                    onClick={() => setSelectedBranch(branch.id)}
+                    className={selectedBranch === branch.id ? 'bg-muted' : ''}
+                  >
+                    {branch.name}
+                  </DropdownMenuItem>
+                ))}
+              </div>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )}
 
       <div className="ml-auto flex items-center gap-2">
         <Button variant="ghost" size="icon" onClick={toggleTheme}>
